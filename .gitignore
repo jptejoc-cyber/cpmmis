@@ -1,0 +1,7 @@
+node_modules/
+uploads/
+backend/temp_backups/
+.schema_*
+*.sql
+*.txt
+package-lock.json

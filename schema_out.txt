@@ -1,0 +1,107 @@
+TABLE: activity_logs
+ - id (int(11))
+ - user_id (int(11))
+ - action (varchar(255))
+ - created_at (timestamp)
+
+TABLE: admin
+ - id (int(11))
+ - username (varchar(50))
+ - password (varchar(255))
+ - full_name (varchar(100))
+ - email (varchar(100))
+ - created_at (timestamp)
+
+TABLE: adviser
+ - id (int(11))
+ - username (varchar(50))
+ - password (varchar(255))
+ - full_name (varchar(100))
+ - email (varchar(100))
+ - role (enum('adviser','admin'))
+ - created_at (timestamp)
+
+TABLE: adviser_requests
+ - id (int(11))
+ - group_id (int(11))
+ - adviser_id (int(11))
+ - project_title (varchar(255))
+ - message (text)
+ - status (enum('pending','accepted','declined'))
+ - decline_reason (text)
+ - created_at (timestamp)
+
+TABLE: capstone_archive
+ - id (int(11))
+ - title (varchar(255))
+ - adviser (varchar(100))
+ - year (varchar(10))
+ - category (varchar(50))
+ - file_path (varchar(255))
+ - uploaded_at (timestamp)
+
+TABLE: group
+ - id (int(11))
+ - username (varchar(50))
+ - full_name (varchar(255))
+ - leader_email (varchar(255))
+ - password (varchar(255))
+ - project_title (varchar(255))
+ - email (varchar(100))
+ - adviser_id (int(11))
+ - role (varchar(10))
+ - created_at (timestamp)
+ - status (varchar(20))
+
+TABLE: group_submissions
+ - id (int(11))
+ - group_id (int(11))
+ - chapter_number (int(1))
+ - document_name (varchar(255))
+ - file_path (varchar(255))
+ - status (enum('pending','approved','rejected'))
+ - review_notes (text)
+ - submitted_at (timestamp)
+
+TABLE: login_logs
+ - id (int(11))
+ - user_id (int(11))
+ - role (varchar(20))
+ - ip_address (varchar(45))
+ - device_info (varchar(255))
+ - login_time (timestamp)
+
+TABLE: meeting_requests
+ - id (int(11))
+ - group_id (int(11))
+ - adviser_id (int(11))
+ - meeting_time (datetime)
+ - agenda (text)
+ - status (enum('pending','accepted','declined'))
+ - admin_remarks (text)
+ - suggested_reschedule (datetime)
+ - created_at (timestamp)
+
+TABLE: notifications
+ - id (int(11))
+ - user_id (int(11))
+ - user_role (enum('admin','adviser','group'))
+ - message (text)
+ - is_read (tinyint(1))
+ - reference_id (int(11))
+ - created_at (timestamp)
+
+TABLE: projects
+ - id (int(11))
+ - group_id (int(11))
+ - project_title (text)
+ - status (enum('pending','approved','rejected'))
+ - created_at (timestamp)
+
+TABLE: users
+ - id (int(11))
+ - username (varchar(50))
+ - password (varchar(255))
+ - role (enum('admin','faculty','student'))
+ - created_at (timestamp)
+
